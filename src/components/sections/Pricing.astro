@@ -1,4 +1,5 @@
 ---
+import { REGISTRO_URL } from '../../lib/links';
 const PRECIO_MENSUAL = "36.000";
 const PRECIO_ANUAL = "30.000"; // 2 meses gratis (36.000 × 10 / 12)
 
@@ -76,8 +77,9 @@ const features = [
 
           <!-- CTA -->
           <a
-            href="https://vete-saas.vercel.app/register"
-            target='_blank'
+            href={REGISTRO_URL}
+            target="_blank"
+            rel="noopener"
             class="mt-8 flex h-11 w-full items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Empezar prueba gratuita
