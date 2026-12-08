@@ -7,8 +7,8 @@ import {
 
 const faqs = [
   {
-    q: "¿Necesito instalar algo para usar VeteVite?",
-    a: "No. VeteVite funciona 100% en el navegador. Accedes desde cualquier computadora, tablet o celular sin instalar ninguna aplicación.",
+    q: "¿Necesito instalar algo para usar Hocico?",
+    a: "No. Hocico funciona 100% en el navegador. Accedes desde cualquier computadora, tablet o celular sin instalar ninguna aplicación.",
   },
   {
     q: "¿Puedo importar los datos de mi sistema actual?",
@@ -38,8 +38,8 @@ export default function FAQ() {
           </h2>
           <p className="mt-4 text-muted-foreground">
             Si tu pregunta no está aquí, escríbenos a{" "}
-            <a href="mailto:hola@vetevite.com" className="text-primary underline underline-offset-4 hover:text-primary/80">
-              hola@vetevite.com
+            <a href="mailto:hola@hocico.ar" className="text-primary underline underline-offset-4 hover:text-primary/80">
+              hola@hocico.ar
             </a>
           </p>
         </div>
