@@ -72,6 +72,29 @@ scripts/imagenes/           plantillas y script para regenerar og-image e ícono
   y `FAQPage`.
 - `/sitemap.xml`, `/robots.txt` (permite buscadores y asistentes de IA) y `/llms.txt`.
 
+## Analítica y Search Console
+
+Instalado el 9/12/2026.
+
+- **Google Tag Manager**: contenedor `GTM-MNLJCRXF`. El ID está en `src/lib/links.ts` (`GTM_ID`) y el snippet
+  oficial en `src/layouts/Layout.astro` (script en el `<head>` y `<noscript>` al principio del `<body>`), así que
+  carga en todas las páginas. **Las etiquetas se gestionan desde tagmanager.google.com, no desde el código**:
+  para sumar Meta Pixel, Google Ads, etc. alcanza con crear la etiqueta en GTM y publicar el contenedor.
+- **Google Analytics 4**: propiedad "Hocico", flujo web "Hocico Flow" (`https://hocico.ar`), ID de medición
+  `G-LR48VM1DD3`. Se carga a través de GTM con una sola etiqueta "Google Analytics G-LR48VM1DD3" (tipo
+  Etiqueta de Google, activador *Initialization - All Pages*). Tiene que haber una sola: si hay dos, cada
+  visita se cuenta dos veces. La medición mejorada está activa (vistas de página, desplazamientos, clics de
+  salida —incluye los CTA a `app.hocico.ar/register`— y otros).
+- Por ahora solo mide la landing. La app (`app.hocico.ar`) no tiene analítica. Tampoco se pasan los UTM de la
+  landing al registro.
+- **Google Search Console**: propiedad `https://hocico.ar`, verificada con el archivo
+  `public/googlea9807c4028cf2b24.html` (no borrarlo: si desaparece, la propiedad pierde la verificación).
+  Sitemap para enviar: `https://hocico.ar/sitemap.xml`.
+- **Privacidad**: `src/pages/privacidad.astro` aclara que el sitio usa Google Analytics, con cookies, solo con
+  fines estadísticos, y suma a Google en la lista de proveedores. Si se agregan píxeles de publicidad (Meta,
+  Google Ads), hay que volver a actualizarla, porque hoy dice que no usamos cookies de publicidad. Además
+  conviene sumar un aviso de cookies.
+
 ## Deploy
 
 Hosting estático en Hostinger (`hocico.ar`). Se sube el contenido de `dist/`, incluido `.htaccess`
