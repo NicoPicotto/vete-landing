@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from '../hocico/Eyebrow.astro';
+import BrowserFrame from '../hocico/BrowserFrame.astro';
+
+// Capturas reales de la app con la clínica de demo "Veterinaria San Roque" (datos inventados).
+// Se regeneran desde el repo de la app: npm run demo:seed && npm run demo:capturas,
+// y se copian a src/assets/capturas/. Los textos describen solo lo que se ve en cada una.
+import dashboard from '../../assets/capturas/dashboard.png';
+import turnos from '../../assets/capturas/turnos-semana.png';
+import historia from '../../assets/capturas/historia-clinica.png';
+import venta from '../../assets/capturas/venta-detalle.png';
+import pagos from '../../assets/capturas/pagos-saldos.png';
+import productos from '../../assets/capturas/productos.png';
+
+const anchos = [640, 960, 1280, 1600, 2208];
+
+const pantallas = [
+  {
+    id: 'turnos',
+    titulo: 'Turnos',
+    texto: 'La semana de un vistazo, con el motivo y el estado de cada turno: pendiente, confirmado o completado.',
+    src: turnos,
+    alt: 'Agenda de turnos en vista semanal: para cada día, los turnos con horario, cliente, tipo de consulta, estado y la mascota que se atiende.',
+  },
+  {
+    id: 'historia',
+    titulo: 'Historia clínica',
+    texto: 'Los datos de cada paciente y sus consultas con fecha, motivo, peso, temperatura y notas.',
+    src: historia,
+    alt: 'Ficha de Firulais, un golden retriever macho: especie, raza, fecha de nacimiento, resumen de consultas e historia clínica con motivo, peso, temperatura y notas de cada visita.',
+  },
+  {
+    id: 'ventas',
+    titulo: 'Ventas',
+    texto: 'Productos, servicios cargados a mano, descuento y recargo según el método de pago. Lo que no se paga queda pendiente.',
+    src: venta,
+    alt: 'Detalle de una venta a Laura Gómez: 2,5 ml de meloxicam inyectable, retiro de puntos y alimento para perro, con un descuento de $2.000, recargo del 5 % por pago con débito y estado de pago pendiente.',
+  },
+  {
+    id: 'cuentas',
+    titulo: 'Cuentas corrientes',
+    texto: 'El saldo de cada tutor con sus pagos parciales, y el estado de cuenta listo para copiar y mandar por WhatsApp.',
+    src: pagos,
+    alt: 'Pantalla de pagos y cuentas con los clientes que tienen saldo: cada deuda con monto, pagado y pendiente, estados pendiente y pagado parcial, y el botón Copiar estado de cuenta.',
+  },
+  {
+    id: 'stock',
+    titulo: 'Stock',
+    texto: 'Stock actual contra stock ideal de cada producto, con aviso de stock bajo para saber qué reponer.',
+    src: productos,
+    alt: 'Listado de productos con código, nombre, categoría, stock actual, stock ideal, precio de venta y estado: stock OK o stock bajo.',
+  },
+];
+---
+
+<section id="capturas" class="scroll-mt-20 py-16 md:py-24">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <Eyebrow>Capturas</Eyebrow>
+      <h2 class="h1 mt-4 text-ink">Así se ve Hocico</h2>
+      <p class="body-lg mt-4 text-ink-muted">
+        Capturas reales de la app, con una clínica de demostración y datos inventados.
+      </p>
+    </div>
+
+    <!-- Captura principal -->
+    <figure>
+      <BrowserFrame>
+        <Image
+          src={dashboard}
+          alt="Panel de inicio de la clínica de demostración Veterinaria San Roque: totales de clientes, mascotas, recordatorios pendientes y deuda; recordatorios próximos, turnos del día con su estado y gráficos de ventas por mes, facturado contra cobrado y consultas por especie."
+          widths={anchos}
+          sizes="(min-width: 1152px) 1102px, calc(100vw - 50px)"
+          format="webp"
+          quality={85}
+          class="block h-auto w-full"
+        />
+      </BrowserFrame>
+      <figcaption class="mx-auto mt-6 max-w-2xl text-center">
+        <span class="h3 block text-ink">Panel de inicio</span>
+        <span class="mt-1 block text-ink-muted">
+          Los totales del día a día, los recordatorios próximos, los turnos de hoy y tres gráficos de ventas, cobros y consultas.
+        </span>
+      </figcaption>
+    </figure>
+
+    <!-- Otras pantallas, en pestañas -->
+    <div class="capturas-tabs mt-16 grid gap-6 lg:mt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-10">
+      <div
+        role="tablist"
+        aria-label="Otras pantallas de la app"
+        class="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
+      >
+        {pantallas.map((p, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${p.id}`}
+            aria-controls={`panel-${p.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="tab shrink-0 cursor-pointer rounded-[var(--radius-md)] border border-line bg-surface px-4 py-2.5 text-left transition-colors hover:bg-surface-subtle lg:px-5 lg:py-4"
+          >
+            <span class="block font-semibold text-ink">{p.titulo}</span>
+            <span class="small mt-1 hidden text-ink-muted lg:block">{p.texto}</span>
+          </button>
+        ))}
+      </div>
+
+      <div>
+        {pantallas.map((p, i) => (
+          <div role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0}>
+            <BrowserFrame>
+              <Image
+                src={p.src}
+                alt={p.alt}
+                widths={anchos}
+                sizes="(min-width: 1152px) 750px, calc(100vw - 50px)"
+                format="webp"
+                quality={85}
+                class="block h-auto w-full"
+              />
+            </BrowserFrame>
+            <p class="mt-4 text-ink-muted lg:hidden">{p.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .capturas-tabs .tab[aria-selected='true'] {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+  .capturas-tabs .tab:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  // Pestañas accesibles: clic, flechas, Inicio y Fin.
+  document.querySelectorAll<HTMLElement>('.capturas-tabs').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const activa = t === tab;
+        t.setAttribute('aria-selected', String(activa));
+        t.tabIndex = activa ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !activa;
+      });
+      if (focus) tab.focus();
+      tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const ultimo = tabs.length - 1;
+        const destino = {
+          ArrowRight: i === ultimo ? 0 : i + 1,
+          ArrowDown: i === ultimo ? 0 : i + 1,
+          ArrowLeft: i === 0 ? ultimo : i - 1,
+          ArrowUp: i === 0 ? ultimo : i - 1,
+          Home: 0,
+          End: ultimo,
+        }[e.key];
+        if (destino === undefined) return;
+        e.preventDefault();
+        select(tabs[destino], true);
+      });
+    });
+  });
+</script>
