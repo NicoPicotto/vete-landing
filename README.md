@@ -15,9 +15,14 @@ npm run build    # genera ./dist, listo para subir al hosting
 
 ```
 src/
-  layouts/Layout.astro      <head>: SEO, Open Graph y datos estructurados (JSON-LD)
+  layouts/
+    Layout.astro            <head>: SEO, Open Graph y datos estructurados (JSON-LD)
+    LegalLayout.astro       páginas legales
   pages/
-    index.astro             la página
+    index.astro             la página principal
+    terminos.astro          /terminos
+    privacidad.astro        /privacidad
+    404.astro               página de error
     llms.txt.ts             /llms.txt, resumen para asistentes de IA
     sitemap.xml.ts          /sitemap.xml
   components/
@@ -28,7 +33,8 @@ src/
   lib/
     contenido.ts            funcionalidades, preguntas frecuentes, textos de marca
     precios.ts              precios y días de prueba
-    links.ts                URLs de la app (registro, términos, privacidad)
+    legal.ts                datos del titular para Términos y Privacidad
+    links.ts                URL de la app y del registro, rutas legales
   styles/
     tokens.css              variables del sistema de diseño (colores, espacios, radios, tipografía)
     hocico.css              componentes CSS con prefijo hc-
@@ -40,6 +46,9 @@ scripts/imagenes/           plantillas y script para regenerar og-image e ícono
 ```
 
 ## Contenido
+
+- **Términos y Privacidad** viven en este sitio (`/terminos`, `/privacidad`); la app enlaza acá desde el registro.
+  Datos del titular en `src/lib/legal.ts`.
 
 - **Textos, funcionalidades y preguntas frecuentes:** `src/lib/contenido.ts`. La página, el JSON-LD y `/llms.txt` salen de ahí.
   Solo se describen funciones que la app tiene hoy.
@@ -66,4 +75,4 @@ scripts/imagenes/           plantillas y script para regenerar og-image e ícono
 ## Deploy
 
 Hosting estático en Hostinger (`hocico.ar`). Se sube el contenido de `dist/`, incluido `.htaccess`
-(fuerza HTTPS y define la caché).
+(fuerza HTTPS, URLs limpias sin `.html`, página 404 y caché).
