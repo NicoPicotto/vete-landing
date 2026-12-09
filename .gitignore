@@ -6,6 +6,7 @@ dist/
 
 # dependencies
 node_modules/
+design-system/
 
 # logs
 npm-debug.log*

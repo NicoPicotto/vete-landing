@@ -1,26 +1,21 @@
 ---
 import { REGISTRO_URL } from '../lib/links';
+import Logo from './hocico/Logo.astro';
+import Button from './hocico/Button.astro';
 ---
-<header class="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-sm">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-    <a href="/" class="flex items-center gap-2 text-lg font-semibold tracking-tight">
-      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground text-sm font-bold">H</span>
-      Hocico
+<header class="sticky top-0 z-50 border-b border-line bg-surface/90 backdrop-blur-sm">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+    <a href="/" aria-label="Hocico, inicio" class="shrink-0">
+      <Logo class="h-6 w-auto" />
     </a>
 
-    <ul class="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
-      <li><a href="#features" class="transition-colors hover:text-foreground">Características</a></li>
-      <li><a href="#pricing" class="transition-colors hover:text-foreground">Precios</a></li>
-      <li><a href="#faq" class="transition-colors hover:text-foreground">FAQ</a></li>
+    <ul class="small hidden items-center gap-8 font-medium text-ink-muted md:flex">
+      <li><a href="#funcionalidades" class="transition-colors hover:text-ink">Funcionalidades</a></li>
+      <li><a href="#precios" class="transition-colors hover:text-ink">Precios</a></li>
+      <li><a href="#preguntas" class="transition-colors hover:text-ink">Preguntas frecuentes</a></li>
     </ul>
 
-    <a
-      href={REGISTRO_URL}
-      target="_blank"
-      rel="noopener"
-      class="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-    >
-      Empezar gratis
-    </a>
+    <!-- Secundario: el único primario de la primera vista es el CTA del hero. -->
+    <Button variant="secondary" size="sm" href={REGISTRO_URL} external>Empezar prueba gratis</Button>
   </nav>
 </header>

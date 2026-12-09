@@ -1,50 +1,55 @@
 ---
+import Eyebrow from '../hocico/Eyebrow.astro';
+import FeatureCard from '../hocico/FeatureCard.astro';
+
+// Solo funciones que la app tiene hoy (ver CLAUDE.md: "Qué hace la app HOY").
 const features = [
   {
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`,
-    title: "Historiales digitales",
-    description: "Accede al historial clínico completo de cada paciente desde cualquier dispositivo, al instante y sin papeles.",
+    icon: 'clipboard-list',
+    title: 'Historia clínica',
+    text: 'Cada consulta con peso, temperatura y hora, y un estudio adjunto en PDF o imagen.',
   },
   {
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
-    title: "Agenda inteligente",
-    description: "Gestiona citas sin solapamientos. Los dueños pueden reservar online y tu equipo ve todo en tiempo real.",
+    icon: 'syringe',
+    title: 'Vacunas y desparasitaciones',
+    text: 'El registro de cada paciente, a mano en el momento de la consulta.',
   },
   {
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
-    title: "Recordatorios automáticos",
-    description: "Vacunas, desparasitaciones y revisiones enviados automáticamente por email o WhatsApp. Cero llamadas manuales.",
+    icon: 'calendar-days',
+    title: 'Turnos',
+    text: 'Agenda con vista de día, semana y mes. Te avisa si el horario ya está ocupado.',
   },
   {
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
-    title: "Reportes y estadísticas",
-    description: "Entiende el rendimiento de tu clínica con métricas claras: ingresos, citas, pacientes activos y mucho más.",
+    icon: 'receipt',
+    title: 'Ventas y cuenta corriente',
+    text: 'Descuentos, recargo por método de pago y pagos parciales. Lo que queda sin pagar pasa a la cuenta del tutor.',
+  },
+  {
+    icon: 'package',
+    title: 'Stock',
+    text: 'Productos con stock ideal y alertas de reposición. Admite cantidades con decimales.',
+  },
+  {
+    icon: 'message-circle',
+    title: 'Estado de cuenta por WhatsApp',
+    text: 'El saldo de cada tutor, listo para copiar y mandar. Y mensajes rápidos para lo de todos los días.',
   },
 ];
 ---
 
-<section id="features" class="py-24">
+<section id="funcionalidades" class="scroll-mt-20 bg-surface-subtle py-16 md:py-24">
   <div class="mx-auto max-w-6xl px-6">
-    <!-- Header -->
-    <div class="mb-16 text-center">
-      <h2 class="text-3xl font-bold tracking-tight md:text-4xl">
-        Todo lo que tu clínica necesita
-      </h2>
-      <p class="mt-4 text-muted-foreground">
-        Sin módulos innecesarios. Solo las herramientas que tu equipo usa todos los días.
+    <div class="mb-12 max-w-2xl">
+      <Eyebrow>Funcionalidades</Eyebrow>
+      <h2 class="h1 mt-4 text-ink">Lo que usás todos los días en la clínica</h2>
+      <p class="body-lg mt-4 text-ink-muted">
+        Sin módulos aparte ni configuraciones largas. Cargá tu primer paciente y empezá.
       </p>
     </div>
 
-    <!-- Cards grid -->
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {features.map((f) => (
-        <div class="group rounded-xl border border-border bg-card p-6 shadow-xs transition-shadow hover:shadow-md">
-          <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <Fragment set:html={f.icon} />
-          </div>
-          <h3 class="mb-2 font-semibold text-foreground">{f.title}</h3>
-          <p class="text-sm text-muted-foreground leading-relaxed">{f.description}</p>
-        </div>
+        <FeatureCard icon={f.icon} title={f.title}>{f.text}</FeatureCard>
       ))}
     </div>
   </div>

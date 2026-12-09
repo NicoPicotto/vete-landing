@@ -1,48 +1,40 @@
 ---
 import { REGISTRO_URL } from '../../lib/links';
+import Button from '../hocico/Button.astro';
+import Eyebrow from '../hocico/Eyebrow.astro';
+import Icon from '../hocico/Icon.astro';
+import BrandBlocks from '../hocico/BrandBlocks.astro';
+import SquareGrid from '../hocico/SquareGrid.astro';
 ---
-<section class="relative overflow-hidden py-24 md:py-36">
-  <!-- Subtle background gradient -->
-  <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,oklch(0.52_0.16_185/0.12),transparent)]"></div>
+<section class="relative overflow-hidden py-16 md:py-24">
+  <SquareGrid tone="muted" fade="diagonal" cols={10} rows={7} class="pointer-events-none absolute right-0 bottom-0 hidden opacity-60 lg:block" />
 
-  <div class="mx-auto max-w-6xl px-6 text-center">
-    <!-- Badge -->
-    <div class="mb-6 inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-      Gestión veterinaria moderna
+  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.1fr_1fr]">
+    <div>
+      <Eyebrow>Gestión para veterinarias</Eyebrow>
+
+      <h1 class="display mt-4 text-ink">
+        Toda tu veterinaria, ordenada en un solo lugar.
+      </h1>
+
+      <p class="body-lg mt-6 max-w-xl text-ink-muted">
+        Historia clínica, turnos, vacunas, ventas, stock y cuentas corrientes de cada paciente.
+        Funciona en el navegador, sin instalar nada.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button size="lg" href={REGISTRO_URL} external iconRight="arrow-right">Empezar prueba gratis</Button>
+        <Button variant="secondary" size="lg" href="#funcionalidades">Ver funcionalidades</Button>
+      </div>
+
+      <p class="small mt-6 flex items-center gap-2 text-ink-muted">
+        <Icon name="check" size="sm" class="text-accent-strong" />
+        14 días gratis, sin tarjeta.
+      </p>
     </div>
 
-    <!-- Headline -->
-    <h1 class="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-foreground md:text-6xl md:leading-tight">
-      Gestiona tu clínica.
-      <span class="text-primary">Enfócate en tus pacientes.</span>
-    </h1>
-
-    <!-- Subheadline -->
-    <p class="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-      Hocico centraliza historiales, citas y recordatorios para que tu equipo trabaje sin fricciones — desde cualquier dispositivo.
-    </p>
-
-    <!-- CTAs -->
-    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-      <a
-        href={REGISTRO_URL}
-        target="_blank"
-        rel="noopener"
-        class="inline-flex h-11 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
-      >
-        Empezar gratis
-      </a>
-      <a
-        href="#features"
-        class="inline-flex h-11 items-center rounded-md border border-border px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-      >
-        Ver características →
-      </a>
+    <div class="flex justify-center lg:justify-end">
+      <BrandBlocks class="h-auto w-full max-w-[480px]" />
     </div>
-
-    <!-- Social proof -->
-    <p class="mt-8 text-xs text-muted-foreground">
-      Sin tarjeta de crédito · Configuración en menos de 5 minutos
-    </p>
   </div>
 </section>

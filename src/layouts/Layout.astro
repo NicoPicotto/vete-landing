@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title = 'Hocico — Gestión simple para veterinarias',
-  description = 'Centraliza historiales, citas y recordatorios de tu clínica veterinaria. Hecho para que te enfoques en tus pacientes.',
+  description = 'Historia clínica, turnos, vacunas, ventas, stock y cuentas corrientes de tu veterinaria en un solo lugar. Probalo 14 días gratis, sin tarjeta.',
 } = Astro.props;
 ---
 
@@ -17,12 +17,13 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f2a3d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-background text-foreground antialiased">
+  <body class="min-h-screen">
     <slot />
   </body>
 </html>

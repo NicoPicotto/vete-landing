@@ -1,0 +1,54 @@
+---
+// Tarjeta de plan. Un solo plan `featured` por vista (borde brand, badge y botón primario).
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  price: string;
+  period?: string;
+  description?: string;
+  badge?: string;
+  features?: string[];
+  featured?: boolean;
+  href?: string;
+  external?: boolean;
+  cta?: string;
+  note?: string;
+  class?: string;
+}
+
+const {
+  name,
+  price,
+  period,
+  description,
+  badge,
+  features = [],
+  featured = false,
+  href,
+  external = false,
+  cta = 'Empezar prueba gratis',
+  note,
+  class: className,
+} = Astro.props;
+---
+<div class:list={['hc-card hc-price-card', featured && 'hc-price-card-featured', className]}>
+  <div class="hc-price-head">
+    <h3 class="hc-card-title">{name}</h3>
+    {badge && <Badge tone="brand">{badge}</Badge>}
+  </div>
+  <p class="hc-price">
+    <span class="hc-price-amount">{price}</span>
+    {period && <span class="hc-price-period">{period}</span>}
+  </p>
+  {description && <p class="hc-card-text">{description}</p>}
+  <ul class="hc-price-list">
+    {features.map((f) => (
+      <li><Icon name="check" /><span>{f}</span></li>
+    ))}
+  </ul>
+  <Button variant={featured ? 'primary' : 'secondary'} block href={href} external={external}>{cta}</Button>
+  {note && <p class="hc-price-note">{note}</p>}
+</div>

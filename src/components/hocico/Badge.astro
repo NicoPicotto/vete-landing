@@ -1,0 +1,10 @@
+---
+// Etiqueta corta de estado o categoría (hc-badge). No es un botón.
+interface Props {
+  tone?: 'neutral' | 'brand' | 'accent' | 'success' | 'warning' | 'danger';
+  class?: string;
+}
+const { tone = 'neutral', class: className } = Astro.props;
+const classes = ['hc-badge', tone !== 'neutral' && `hc-badge-${tone}`, className].filter(Boolean).join(' ');
+---
+<span class={classes}><slot /></span>

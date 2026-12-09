@@ -1,41 +1,37 @@
 ---
 import { PRIVACIDAD_URL, TERMINOS_URL } from '../../lib/links';
+import Logo from '../hocico/Logo.astro';
 ---
-<footer class="border-t border-border bg-background">
+<footer class="bg-ink text-white">
   <div class="mx-auto max-w-6xl px-6 py-12">
-    <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-      <!-- Brand -->
+    <div class="flex flex-col items-start justify-between gap-10 md:flex-row">
       <div>
-        <a href="/" class="flex items-center gap-2 text-base font-semibold">
-          <span class="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground text-xs font-bold">H</span>
-          Hocico
+        <a href="/" aria-label="Hocico, inicio" class="inline-block">
+          <Logo variant="blanco" class="h-6 w-auto" />
         </a>
-        <p class="mt-2 max-w-xs text-sm text-muted-foreground">
-          Gestión veterinaria moderna para clínicas que quieren crecer.
-        </p>
+        <p class="small mt-4 max-w-xs text-white/75">Gestión simple para veterinarias.</p>
       </div>
 
-      <!-- Links -->
-      <div class="flex gap-12 text-sm text-muted-foreground">
-        <div class="space-y-2">
-          <p class="font-medium text-foreground">Producto</p>
-          <ul class="space-y-2">
-            <li><a href="#features" class="hover:text-foreground transition-colors">Características</a></li>
-            <li><a href="#pricing" class="hover:text-foreground transition-colors">Precios</a></li>
-            <li><a href="#faq" class="hover:text-foreground transition-colors">FAQ</a></li>
+      <div class="small flex gap-12">
+        <div>
+          <p class="font-semibold text-white">Producto</p>
+          <ul class="mt-3 space-y-2 text-white/75">
+            <li><a href="#funcionalidades" class="transition-colors hover:text-white">Funcionalidades</a></li>
+            <li><a href="#precios" class="transition-colors hover:text-white">Precios</a></li>
+            <li><a href="#preguntas" class="transition-colors hover:text-white">Preguntas frecuentes</a></li>
           </ul>
         </div>
-        <div class="space-y-2">
-          <p class="font-medium text-foreground">Legal</p>
-          <ul class="space-y-2">
-            <li><a href={PRIVACIDAD_URL} class="hover:text-foreground transition-colors">Privacidad</a></li>
-            <li><a href={TERMINOS_URL} class="hover:text-foreground transition-colors">Términos</a></li>
+        <div>
+          <p class="font-semibold text-white">Legal</p>
+          <ul class="mt-3 space-y-2 text-white/75">
+            <li><a href={PRIVACIDAD_URL} class="transition-colors hover:text-white">Privacidad</a></li>
+            <li><a href={TERMINOS_URL} class="transition-colors hover:text-white">Términos</a></li>
           </ul>
         </div>
       </div>
     </div>
 
-    <div class="mt-10 border-t border-border pt-6 text-center text-xs text-muted-foreground">
+    <div class="caption mt-10 border-t border-white/15 pt-6 text-white/70">
       &copy; {new Date().getFullYear()} Hocico. Todos los derechos reservados.
     </div>
   </div>

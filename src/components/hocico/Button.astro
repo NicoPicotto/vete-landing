@@ -1,0 +1,46 @@
+---
+// Botón del sistema (hc-btn). Con href se renderiza como <a>; sin href, como <button type="button">.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = HTMLAttributes<'a'> & {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'link';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  block?: boolean;
+  /** Abre en pestaña nueva (los CTA de registro a la app). */
+  external?: boolean;
+  iconLeft?: string;
+  iconRight?: string;
+};
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  block = false,
+  external = false,
+  iconLeft,
+  iconRight,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = [
+  'hc-btn',
+  `hc-btn-${variant}`,
+  size !== 'md' && `hc-btn-${size}`,
+  block && 'hc-btn-block',
+  className,
+].filter(Boolean).join(' ');
+
+const Tag = href ? 'a' : 'button';
+const tagProps = href
+  ? { href, ...(external ? { target: '_blank', rel: 'noopener' } : {}) }
+  : { type: 'button' };
+---
+<Tag class={classes} {...tagProps} {...rest}>
+  {iconLeft && <Icon name={iconLeft} />}
+  <slot />
+  {iconRight && <Icon name={iconRight} />}
+</Tag>

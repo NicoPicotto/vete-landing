@@ -1,0 +1,15 @@
+---
+// Logotipo (wordmark) de Hocico. Siempre desde los SVG, nunca con una fuente en vivo.
+// Ancho mínimo en pantalla: 80px.
+import Wordmark from '../../assets/logos/hocico-wordmark.svg';
+import WordmarkBlanco from '../../assets/logos/hocico-wordmark-blanco.svg';
+import WordmarkMono from '../../assets/logos/hocico-wordmark-mono.svg';
+
+interface Props {
+  variant?: 'color' | 'blanco' | 'mono';
+  class?: string;
+}
+const { variant = 'color', class: className } = Astro.props;
+const Svg = { color: Wordmark, blanco: WordmarkBlanco, mono: WordmarkMono }[variant];
+---
+<Svg class={className} />

@@ -1,0 +1,6 @@
+---
+// Antetítulo de sección, con el cuadrado de la marca.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<span class:list={['hc-eyebrow', className]}><span class="hc-square" aria-hidden="true"></span><slot /></span>

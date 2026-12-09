@@ -1,0 +1,128 @@
+/* Hocico — componentes. Requiere las variables de tokens.css. Prefijo de clases: hc- */
+
+/* ---------- Icon ---------- */
+.hc-icon { display: inline-block; flex: none; vertical-align: middle; width: 20px; height: 20px; }
+.hc-icon-lg { width: 24px; height: 24px; }
+.hc-icon-sm { width: 16px; height: 16px; }
+
+/* ---------- Button ---------- */
+.hc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: 44px; padding: 0 var(--space-6);
+  font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600;
+  border-radius: var(--radius-md); border: 1px solid transparent;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.hc-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hc-btn[disabled], .hc-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.hc-btn-sm { height: 36px; padding: 0 var(--space-4); font-size: 14px; }
+.hc-btn-lg { height: 52px; padding: 0 var(--space-8); font-size: 16px; }
+.hc-btn-block { display: flex; width: 100%; }
+
+.hc-btn-primary { background: var(--brand); color: var(--on-brand); }
+.hc-btn-primary:hover:not([disabled]) { background: var(--brand-hover); }
+
+.hc-btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.hc-btn-secondary:hover:not([disabled]) { background: var(--surface-subtle); }
+
+.hc-btn-ghost { background: transparent; color: var(--brand); }
+.hc-btn-ghost:hover:not([disabled]) { background: var(--brand-soft); }
+
+.hc-btn-link { background: transparent; color: var(--brand); height: auto; padding: 0; border: 0; border-radius: var(--radius-sm); }
+.hc-btn-link:hover:not([disabled]) { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Badge ---------- */
+.hc-badge {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  height: 24px; padding: 0 10px; border-radius: var(--radius-full);
+  font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .02em;
+  background: var(--surface-subtle); color: var(--ink-muted); white-space: nowrap;
+}
+.hc-badge .hc-icon { width: 14px; height: 14px; }
+.hc-badge-brand { background: var(--brand-soft); color: var(--brand); }
+.hc-badge-accent { background: var(--accent-soft); color: var(--accent-strong); }
+.hc-badge-success { background: var(--surface-subtle); color: var(--success); }
+.hc-badge-warning { background: var(--surface-subtle); color: var(--warning); }
+.hc-badge-danger { background: var(--surface-subtle); color: var(--danger); }
+
+/* ---------- Field (label + input + ayuda) ---------- */
+.hc-field { display: flex; flex-direction: column; gap: var(--space-2); font-family: var(--font-sans); }
+.hc-label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); }
+.hc-input {
+  height: 44px; padding: 0 var(--space-3); width: 100%; box-sizing: border-box;
+  font-family: var(--font-sans); font-size: 16px; line-height: 24px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.hc-input::placeholder { color: var(--ink-muted); }
+.hc-input:hover { border-color: var(--ink-muted); }
+.hc-input:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+.hc-input[disabled] { background: var(--surface-subtle); color: var(--ink-muted); cursor: not-allowed; }
+.hc-hint { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.hc-field-error .hc-input { border-color: var(--danger); }
+.hc-field-error .hc-hint { color: var(--danger); }
+
+/* ---------- Card ---------- */
+.hc-card {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: var(--space-6); box-shadow: var(--shadow-sm); box-sizing: border-box;
+}
+.hc-card-interactive { transition: box-shadow .15s ease, border-color .15s ease; }
+.hc-card-interactive:hover { box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+[data-theme="dark"] .hc-card { box-shadow: none; }
+.hc-card-title { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600; color: var(--ink); }
+.hc-card-text { margin: 0; font-size: 16px; line-height: 24px; color: var(--ink-muted); }
+
+/* FeatureCard */
+.hc-feature-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: var(--radius-md);
+  background: var(--brand-soft); color: var(--brand);
+}
+.hc-feature-icon .hc-icon { width: 24px; height: 24px; }
+
+/* PricingCard */
+.hc-price-card { gap: var(--space-6); }
+.hc-price-card-featured { border: 2px solid var(--brand); }
+.hc-price-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.hc-price { display: flex; align-items: baseline; gap: var(--space-1); margin: 0; }
+.hc-price-amount { font-family: var(--font-display); font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.hc-price-period { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.hc-price-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.hc-price-list li { display: flex; gap: var(--space-2); align-items: flex-start; font-size: 15px; line-height: 22px; color: var(--ink); }
+.hc-price-list .hc-icon { color: var(--accent-strong); margin-top: 1px; }
+.hc-price-note { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-muted); text-align: center; }
+
+/* TestimonialCard */
+.hc-quote { margin: 0; font-size: 18px; line-height: 28px; color: var(--ink); }
+.hc-quote-mark { display: block; width: 12px; height: 12px; background: var(--accent); }
+.hc-person { display: flex; align-items: center; gap: var(--space-3); }
+.hc-avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; border-radius: var(--radius-full); overflow: hidden;
+  background: var(--brand-soft); color: var(--brand); font-family: var(--font-display); font-weight: 700; font-size: 16px;
+}
+.hc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hc-person-name { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.hc-person-role { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+
+/* ---------- Shapes ---------- */
+.hc-square { display: inline-block; width: 12px; height: 12px; background: var(--accent); flex: none; }
+.hc-grid-shape { display: block; color: var(--brand); }
+.hc-grid-shape rect { fill: currentColor; }
+.hc-grid-shape-accent { color: var(--accent); }
+.hc-grid-shape-muted { color: var(--line-strong); }
+.hc-blocks { display: block; }
+.hc-blocks .b-brand { fill: var(--brand); }
+.hc-blocks .b-tint { fill: var(--brand-soft); }
+.hc-blocks .b-ink { fill: var(--ink); }
+.hc-blocks .b-accent { fill: var(--accent); }
+.hc-rule { display: flex; align-items: center; gap: var(--space-3); color: var(--line); }
+.hc-rule::before, .hc-rule::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.hc-rule .hc-square { width: 8px; height: 8px; }
+
+/* ---------- Eyebrow (antetítulo de sección) ---------- */
+.hc-eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+.hc-eyebrow .hc-square { width: 8px; height: 8px; }

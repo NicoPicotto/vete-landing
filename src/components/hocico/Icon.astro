@@ -1,0 +1,22 @@
+---
+// Íconos de src/icons/ (Lucide, copiados de design-system/assets/Icons/), insertados inline
+// para que hereden el color del texto. Uso: <Icon name="check" size="sm" />
+import type { HTMLAttributes } from 'astro/types';
+
+const icons = import.meta.glob<{ default: any }>('../../icons/*.svg', { eager: true });
+
+interface Props extends HTMLAttributes<'svg'> {
+  name: string;
+  size?: 'sm' | 'md' | 'lg';
+  /** Texto para lectores de pantalla. Sin label, el ícono es decorativo. */
+  label?: string;
+}
+
+const { name, size = 'md', label, class: className, ...rest } = Astro.props;
+const Svg = icons[`../../icons/${name}.svg`]?.default;
+if (!Svg) throw new Error(`Icon: no existe src/icons/${name}.svg`);
+
+const classes = ['hc-icon', size !== 'md' && `hc-icon-${size}`, className].filter(Boolean).join(' ');
+const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' };
+---
+<Svg class={classes} {...a11y} {...rest} />
