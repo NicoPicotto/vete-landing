@@ -3,7 +3,8 @@ import { REGISTRO_URL } from '../../lib/links';
 import Button from '../hocico/Button.astro';
 import Eyebrow from '../hocico/Eyebrow.astro';
 import Icon from '../hocico/Icon.astro';
-import BrandBlocks from '../hocico/BrandBlocks.astro';
+import BrandPhoto from '../hocico/BrandPhoto.astro';
+import fotoHero from '../../assets/hero/veterinaria-golden.png';
 import SquareGrid from '../hocico/SquareGrid.astro';
 ---
 <section class="relative overflow-hidden py-16 md:py-24">
@@ -33,8 +34,13 @@ import SquareGrid from '../hocico/SquareGrid.astro';
       </p>
     </div>
 
-    <div class="flex justify-center lg:justify-end">
-      <BrandBlocks class="h-auto w-full max-w-[480px]" />
+    <div class="flex justify-center px-4 sm:px-6 lg:justify-end lg:pr-6">
+      <BrandPhoto
+        src={fotoHero}
+        alt="Veterinaria con ambo azul y estetoscopio acaricia a un golden retriever contento, sentado sobre la camilla del consultorio."
+        priority
+        class="w-full max-w-[400px] lg:max-w-[440px]"
+      />
     </div>
   </div>
 </section>
