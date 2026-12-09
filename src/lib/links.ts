@@ -6,3 +6,6 @@ export const REGISTRO_URL = `${APP_URL}/register`;
 // Páginas legales de la landing (hocico.ar/terminos y /privacidad). La app enlaza a estas mismas URLs.
 export const TERMINOS_URL = '/terminos';
 export const PRIVACIDAD_URL = '/privacidad';
+
+// Google Tag Manager (tagmanager.google.com). Google Analytics 4 se configura dentro del contenedor, no acá.
+export const GTM_ID = 'GTM-MNLJCRXF';
