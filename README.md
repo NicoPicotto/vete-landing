@@ -84,16 +84,21 @@ Instalado el 9/12/2026.
   `G-LR48VM1DD3`. Se carga a través de GTM con una sola etiqueta "Google Analytics G-LR48VM1DD3" (tipo
   Etiqueta de Google, activador *Initialization - All Pages*). Tiene que haber una sola: si hay dos, cada
   visita se cuenta dos veces. La medición mejorada está activa (vistas de página, desplazamientos, clics de
-  salida —incluye los CTA a `app.hocico.ar/register`— y otros).
+  salida y otros), pero **no cuenta los clics a `app.hocico.ar`**: GA4 lo toma como el mismo sitio (subdominio).
+- **Google Ads**: cuenta `752-267-4325`, etiqueta "Google Ads AW-18625390236" en GTM (*Initialization - All
+  Pages*). Vinculada con GA4.
+- **Evento clave `clic_registro`** (clic en cualquier CTA "Empezar prueba gratis"): lo manda GTM con la
+  etiqueta "GA4 - clic_registro" (tipo Evento de GA4, `G-LR48VM1DD3`) y el activador "Clic en registro"
+  (*Clic - Solo enlaces*, `{{Click URL}}` contiene `app.hocico.ar/register`). En GA4 está marcado como evento
+  clave, sin valor y contando una vez por sesión. Si cambia la URL de registro, actualizar el activador.
 - Por ahora solo mide la landing. La app (`app.hocico.ar`) no tiene analítica. Tampoco se pasan los UTM de la
   landing al registro.
 - **Google Search Console**: propiedad `https://hocico.ar`, verificada con el archivo
   `public/googlea9807c4028cf2b24.html` (no borrarlo: si desaparece, la propiedad pierde la verificación).
   Sitemap para enviar: `https://hocico.ar/sitemap.xml`.
-- **Privacidad**: `src/pages/privacidad.astro` aclara que el sitio usa Google Analytics, con cookies, solo con
-  fines estadísticos, y suma a Google en la lista de proveedores. Si se agregan píxeles de publicidad (Meta,
-  Google Ads), hay que volver a actualizarla, porque hoy dice que no usamos cookies de publicidad. Además
-  conviene sumar un aviso de cookies.
+- **Privacidad**: la sección "Cookies y almacenamiento en tu navegador" de `src/pages/privacidad.astro` informa
+  las cookies de terceros de Google Analytics y Google Ads y cómo evitarlas. Sin cartel de cookies (decisión de
+  Nicolás: público solo de Argentina). Si se suma el píxel de Meta, hay que actualizarla.
 
 ## Deploy
 
