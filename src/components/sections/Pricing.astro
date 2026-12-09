@@ -2,21 +2,10 @@
 import { REGISTRO_URL } from '../../lib/links';
 import Eyebrow from '../hocico/Eyebrow.astro';
 import PricingCard from '../hocico/PricingCard.astro';
+import { PLAN_INCLUYE, EMAIL } from '../../lib/contenido';
+import { PRECIO_MENSUAL, PRECIO_ANUAL, PRECIO_ANUAL_POR_MES, DIAS_DE_PRUEBA, pesos } from '../../lib/precios';
 
-// Deben coincidir con la app: supabase/functions/_shared/plans.ts, BillingView y legalData.
-const PRECIO_MENSUAL = '36.000';
-const PRECIO_ANUAL = '360.000';
-const PRECIO_ANUAL_POR_MES = '30.000'; // 2 meses sin cargo (36.000 × 10 / 12)
-
-const incluye = [
-  'Clientes y pacientes ilimitados',
-  'Historia clínica, vacunas y desparasitaciones',
-  'Turnos con vista de día, semana y mes',
-  'Ventas, pagos parciales y cuenta corriente',
-  'Productos y stock con alertas de reposición',
-  'Soporte por email',
-];
-const nota = '14 días gratis, sin tarjeta.';
+const nota = `${DIAS_DE_PRUEBA} días gratis, sin tarjeta.`;
 ---
 
 <section id="precios" class="scroll-mt-20 bg-surface-subtle py-16 md:py-24">
@@ -32,22 +21,22 @@ const nota = '14 días gratis, sin tarjeta.';
     <div class="mx-auto grid max-w-4xl items-start gap-6 md:grid-cols-2">
       <PricingCard
         name="Mensual"
-        price={`$ ${PRECIO_MENSUAL}`}
+        price={pesos(PRECIO_MENSUAL)}
         period="/ mes"
         description="Pagás mes a mes."
-        features={incluye}
+        features={PLAN_INCLUYE}
         href={REGISTRO_URL}
         external
         note={nota}
       />
       <PricingCard
         name="Anual"
-        price={`$ ${PRECIO_ANUAL_POR_MES}`}
+        price={pesos(PRECIO_ANUAL_POR_MES)}
         period="/ mes"
-        description={`Un solo pago de $ ${PRECIO_ANUAL} por año.`}
+        description={`Un solo pago de ${pesos(PRECIO_ANUAL)} por año.`}
         badge="2 meses sin cargo"
         featured
-        features={incluye}
+        features={PLAN_INCLUYE}
         href={REGISTRO_URL}
         external
         note={nota}
@@ -56,7 +45,7 @@ const nota = '14 días gratis, sin tarjeta.';
 
     <p class="small mx-auto mt-8 max-w-2xl text-center text-ink-muted">
       Pagás con MercadoPago y los planes no se renuevan solos. ¿Tenés dudas? Escribinos a
-      <a href="mailto:hola@hocico.ar" class="font-medium text-brand underline underline-offset-4 hover:text-brand-hover">hola@hocico.ar</a>.
+      <a href={`mailto:${EMAIL}`} class="font-medium text-brand underline underline-offset-4 hover:text-brand-hover">{EMAIL}</a>.
     </p>
   </div>
 </section>

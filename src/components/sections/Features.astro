@@ -1,40 +1,7 @@
 ---
 import Eyebrow from '../hocico/Eyebrow.astro';
 import FeatureCard from '../hocico/FeatureCard.astro';
-
-// Solo funciones que la app tiene hoy (ver CLAUDE.md: "Qué hace la app HOY").
-const features = [
-  {
-    icon: 'clipboard-list',
-    title: 'Historia clínica',
-    text: 'Cada consulta con peso, temperatura y hora, y un estudio adjunto en PDF o imagen.',
-  },
-  {
-    icon: 'syringe',
-    title: 'Vacunas y desparasitaciones',
-    text: 'El registro de cada paciente, a mano en el momento de la consulta.',
-  },
-  {
-    icon: 'calendar-days',
-    title: 'Turnos',
-    text: 'Agenda con vista de día, semana y mes. Te avisa si el horario ya está ocupado.',
-  },
-  {
-    icon: 'receipt',
-    title: 'Ventas y cuenta corriente',
-    text: 'Descuentos, recargo por método de pago y pagos parciales. Lo que queda sin pagar pasa a la cuenta del tutor.',
-  },
-  {
-    icon: 'package',
-    title: 'Stock',
-    text: 'Productos con stock ideal y alertas de reposición. Admite cantidades con decimales.',
-  },
-  {
-    icon: 'message-circle',
-    title: 'Estado de cuenta por WhatsApp',
-    text: 'El saldo de cada tutor, listo para copiar y mandar. Y mensajes rápidos para lo de todos los días.',
-  },
-];
+import { FUNCIONALIDADES } from '../../lib/contenido';
 ---
 
 <section id="funcionalidades" class="scroll-mt-20 bg-surface-subtle py-16 md:py-24">
@@ -48,8 +15,8 @@ const features = [
     </div>
 
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {features.map((f) => (
-        <FeatureCard icon={f.icon} title={f.title}>{f.text}</FeatureCard>
+      {FUNCIONALIDADES.map((f) => (
+        <FeatureCard icon={f.icon} title={f.titulo}>{f.texto}</FeatureCard>
       ))}
     </div>
   </div>

@@ -1,30 +1,19 @@
 ---
 import Eyebrow from '../hocico/Eyebrow.astro';
 import Icon from '../hocico/Icon.astro';
+import { FAQS, EMAIL } from '../../lib/contenido';
 
-// Respuestas alineadas con lo que la app hace hoy (ver CLAUDE.md).
-const faqs = [
-  {
-    q: '¿Tengo que instalar algo?',
-    a: 'No. Hocico funciona en el navegador: entrás desde la computadora, la tablet o el celular.',
-  },
-  {
-    q: '¿Puedo pasar los datos de mi sistema actual?',
-    a: 'Por ahora no hay importación desde Excel o CSV. Los tutores y pacientes se cargan desde la app.',
-  },
-  {
-    q: '¿Mis datos están seguros?',
-    a: 'Cada clínica tiene sus datos aislados: nadie más puede verlos. La conexión con la app va siempre cifrada (HTTPS).',
-  },
-  {
-    q: '¿Cuántas personas pueden usarlo?',
-    a: 'Cada cuenta corresponde a una clínica, con un solo usuario. Todavía no hay usuarios ni permisos separados por persona.',
-  },
-  {
-    q: '¿Qué pasa cuando terminan los 14 días de prueba?',
-    a: 'Elegís el plan mensual o anual y pagás con MercadoPago. Los planes no se renuevan solos: no se cobra nada sin que lo confirmes.',
-  },
-];
+// Datos estructurados FAQPage con las mismas preguntas que se ven en la página.
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
 ---
 
 <section id="preguntas" class="scroll-mt-20 py-16 md:py-24">
@@ -34,12 +23,12 @@ const faqs = [
       <h2 class="h1 mt-4 text-ink">Lo que suelen preguntarnos</h2>
       <p class="body-lg mt-4 text-ink-muted">
         Si tu pregunta no está acá, escribinos a
-        <a href="mailto:hola@hocico.ar" class="font-medium text-brand underline underline-offset-4 hover:text-brand-hover">hola@hocico.ar</a>.
+        <a href={`mailto:${EMAIL}`} class="font-medium text-brand underline underline-offset-4 hover:text-brand-hover">{EMAIL}</a>.
       </p>
     </div>
 
     <div class="faq divide-y divide-line overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface-raised shadow-[var(--shadow-sm)]">
-      {faqs.map((faq) => (
+      {FAQS.map((faq) => (
         <details class="group">
           <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 font-semibold text-ink">
             {faq.q}
@@ -51,6 +40,8 @@ const faqs = [
     </div>
   </div>
 </section>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(faqJsonLd)} />
 
 <style>
   .faq summary { list-style: none; }

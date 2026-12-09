@@ -1,6 +1,7 @@
 ---
 import { PRIVACIDAD_URL, TERMINOS_URL } from '../../lib/links';
 import Logo from '../hocico/Logo.astro';
+import { BAJADA, EMAIL } from '../../lib/contenido';
 ---
 <footer class="bg-ink text-white">
   <div class="mx-auto max-w-6xl px-6 py-12">
@@ -9,7 +10,10 @@ import Logo from '../hocico/Logo.astro';
         <a href="/" aria-label="Hocico, inicio" class="inline-block">
           <Logo variant="blanco" class="h-6 w-auto" />
         </a>
-        <p class="small mt-4 max-w-xs text-white/75">Gestión simple para veterinarias.</p>
+        <p class="small mt-4 max-w-xs text-white/75">{BAJADA}.</p>
+        <p class="small mt-2 text-white/75">
+          <a href={`mailto:${EMAIL}`} class="transition-colors hover:text-white">{EMAIL}</a>
+        </p>
       </div>
 
       <div class="small flex gap-12">

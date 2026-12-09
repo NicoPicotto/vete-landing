@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import { NOMBRE, BAJADA, DESCRIPCION, EMAIL, FUNCIONALIDADES } from '../lib/contenido';
+import { PRECIO_MENSUAL, PRECIO_ANUAL, DIAS_DE_PRUEBA } from '../lib/precios';
+import { APP_URL, REGISTRO_URL } from '../lib/links';
 
 interface Props {
   title?: string;
@@ -7,21 +10,113 @@ interface Props {
 }
 
 const {
-  title = 'Hocico — Gestión simple para veterinarias',
-  description = 'Historia clínica, turnos, vacunas, ventas, stock y cuentas corrientes de tu veterinaria en un solo lugar. Probalo 14 días gratis, sin tarjeta.',
+  title = `${NOMBRE} — Software de gestión para veterinarias`,
+  description = DESCRIPCION,
 } = Astro.props;
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og-image.jpg', site).href;
+const ogAlt = `${NOMBRE}: ${BAJADA.toLowerCase()}. Veterinaria con un golden retriever en el consultorio.`;
+
+// Datos estructurados (schema.org) para buscadores y asistentes de IA.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.href}#organizacion`,
+      name: NOMBRE,
+      url: site.href,
+      logo: new URL('/icon-512.png', site).href,
+      email: EMAIL,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'General Deheza',
+        addressRegion: 'Córdoba',
+        addressCountry: 'AR',
+      },
+      areaServed: { '@type': 'Country', name: 'Argentina' },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.href}#sitio`,
+      url: site.href,
+      name: NOMBRE,
+      description: BAJADA,
+      inLanguage: 'es-AR',
+      publisher: { '@id': `${site.href}#organizacion` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${site.href}#app`,
+      name: NOMBRE,
+      description: DESCRIPCION,
+      url: APP_URL,
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: 'Software de gestión para veterinarias',
+      operatingSystem: 'Web (navegador)',
+      inLanguage: 'es-AR',
+      image: ogImage,
+      featureList: FUNCIONALIDADES.map((f) => `${f.titulo}: ${f.texto}`),
+      publisher: { '@id': `${site.href}#organizacion` },
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'Plan mensual',
+          price: PRECIO_MENSUAL,
+          priceCurrency: 'ARS',
+          url: REGISTRO_URL,
+          description: `Pago mensual. Incluye ${DIAS_DE_PRUEBA} días de prueba gratis, sin tarjeta.`,
+        },
+        {
+          '@type': 'Offer',
+          name: 'Plan anual',
+          price: PRECIO_ANUAL,
+          priceCurrency: 'ARS',
+          url: REGISTRO_URL,
+          description: `Un pago por año (2 meses sin cargo). Incluye ${DIAS_DE_PRUEBA} días de prueba gratis, sin tarjeta.`,
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f2a3d" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0f2a3d" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Al compartir (WhatsApp, redes, Slack…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={NOMBRE} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="Resumen para asistentes de IA" href="/llms.txt" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="min-h-screen">
     <slot />

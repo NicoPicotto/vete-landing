@@ -1,6 +1,8 @@
 # Hocico (landing) — configuración del hosting (Apache/LiteSpeed en Hostinger)
 
 Options -MultiViews
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .txt .xml
 RewriteEngine On
 RewriteBase /
 
@@ -10,11 +12,11 @@ RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 <IfModule mod_headers.c>
-  # 2. Caché: HTML siempre fresco; los archivos de _astro/ llevan hash en el nombre
+  # 2. Caché: HTML siempre fresco; los archivos de _astro/ (JS, CSS, fuentes, WebP) llevan hash en el nombre
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(js|css|woff2?)$">
+  <FilesMatch "\.(js|css|woff2?|webp)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 

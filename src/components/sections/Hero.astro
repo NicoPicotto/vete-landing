@@ -1,5 +1,6 @@
 ---
 import { REGISTRO_URL } from '../../lib/links';
+import { DIAS_DE_PRUEBA } from '../../lib/precios';
 import Button from '../hocico/Button.astro';
 import Eyebrow from '../hocico/Eyebrow.astro';
 import Icon from '../hocico/Icon.astro';
@@ -30,7 +31,7 @@ import SquareGrid from '../hocico/SquareGrid.astro';
 
       <p class="small mt-6 flex items-center gap-2 text-ink-muted">
         <Icon name="check" size="sm" class="text-accent-strong" />
-        14 días gratis, sin tarjeta.
+        {DIAS_DE_PRUEBA} días gratis, sin tarjeta.
       </p>
     </div>
 
