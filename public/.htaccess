@@ -11,6 +11,10 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Links cortos para Instagram: llevan a la home con UTM para que GA4 los atribuya (instagram / social / …)
+RewriteRule ^ig/?$ /?utm_source=instagram&utm_medium=social&utm_campaign=bio [NC,R=301,L]
+RewriteRule ^historia/?$ /?utm_source=instagram&utm_medium=social&utm_campaign=historias [NC,R=301,L]
+
 # 2. URLs limpias: /terminos sirve terminos.html; /terminos/ redirige a /terminos
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+)/$ /$1 [R=301,L]
