@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 // Sitemap de una sola página. Si se agregan páginas, sumarlas acá.
-const paginas = ['/'];
+const paginas = ['/', '/terminos', '/privacidad'];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = paginas

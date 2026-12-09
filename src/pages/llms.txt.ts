@@ -32,8 +32,8 @@ ${FAQS.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 - [Sitio](${site!.href}): presentación, capturas de la app y precios.
 - [Crear cuenta (prueba de ${DIAS_DE_PRUEBA} días)](${REGISTRO_URL})
 - [App](${APP_URL})
-- [Términos y condiciones](${TERMINOS_URL})
-- [Política de privacidad](${PRIVACIDAD_URL})
+- [Términos y condiciones](${new URL(TERMINOS_URL, site).href})
+- [Política de privacidad](${new URL(PRIVACIDAD_URL, site).href})
 - Contacto: ${EMAIL}
 `;
   return new Response(texto, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

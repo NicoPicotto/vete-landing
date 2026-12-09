@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/sections/Footer.astro';
+import Button from '../components/hocico/Button.astro';
+import Eyebrow from '../components/hocico/Eyebrow.astro';
+import SquareGrid from '../components/hocico/SquareGrid.astro';
+---
+<Layout title="Página no encontrada — Hocico" noindex>
+  <Navbar />
+  <main class="relative overflow-hidden py-24 md:py-32">
+    <SquareGrid tone="muted" fade="diagonal" cols={10} rows={7} class="pointer-events-none absolute right-0 bottom-0 hidden opacity-60 md:block" />
+    <div class="relative mx-auto max-w-2xl px-6 text-center">
+      <Eyebrow>Error 404</Eyebrow>
+      <h1 class="h1 mt-4 text-ink">No encontramos esta página</h1>
+      <p class="body-lg mt-4 text-ink-muted">Puede que el link esté mal escrito o que la página ya no exista.</p>
+      <div class="mt-8 flex justify-center">
+        <Button href="/" iconRight="arrow-right">Volver al inicio</Button>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

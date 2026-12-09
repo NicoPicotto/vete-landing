@@ -1,0 +1,163 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { NOMBRE, EMAIL } from '../lib/contenido';
+import { PRECIO_MENSUAL, PRECIO_ANUAL, DIAS_DE_PRUEBA, pesos } from '../lib/precios';
+import { TITULAR, CUIT, DOMICILIO, JURISDICCION, DIAS_CONSERVACION_TRAS_BAJA } from '../lib/legal';
+import { PRIVACIDAD_URL } from '../lib/links';
+---
+<LegalLayout
+  titulo="Términos y Condiciones"
+  descripcion={`Condiciones de uso de ${NOMBRE}: prueba gratuita, planes y pagos, cancelación, datos y responsabilidades.`}
+>
+  <p>
+    Estos Términos regulan el uso de {NOMBRE}. Los escribimos para que se entiendan: si algo no queda claro,
+    escribinos a {EMAIL}.
+  </p>
+
+  <section>
+    <h2>Qué es el Servicio</h2>
+    <p>
+      {NOMBRE} es un software de gestión para clínicas veterinarias que se usa desde el navegador (el
+      “Servicio”). Permite administrar clientes, mascotas, historias clínicas, turnos, recordatorios,
+      inventario, ventas y cobros. El Servicio es prestado por {TITULAR}, CUIT {CUIT}, con domicilio en
+      {DOMICILIO} (“nosotros”).
+    </p>
+  </section>
+
+  <section>
+    <h2>Aceptación</h2>
+    <p>
+      Al crear una cuenta o usar el Servicio aceptás estos Términos y la
+      <a href={PRIVACIDAD_URL}>Política de Privacidad</a>. Si usás el Servicio en nombre de una clínica,
+      declarás que tenés facultades para obligarla. Si no estás de acuerdo, no uses el Servicio.
+    </p>
+  </section>
+
+  <section>
+    <h2>Tu cuenta</h2>
+    <ul>
+      <li>Tenés que ser mayor de edad y brindar datos verdaderos.</li>
+      <li>
+        Sos responsable de mantener la confidencialidad de tu contraseña y de toda la actividad que ocurra en
+        tu cuenta. Avisanos de inmediato si sospechás un uso no autorizado.
+      </li>
+      <li>Cada cuenta corresponde a una clínica. Sus datos están aislados de los de otras clínicas.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Prueba gratuita, planes y pagos</h2>
+    <ul>
+      <li>Al registrarte tenés {DIAS_DE_PRUEBA} días de prueba gratuita, sin necesidad de tarjeta.</li>
+      <li>
+        Luego podés contratar el plan mensual ({pesos(PRECIO_MENSUAL)}) o anual ({pesos(PRECIO_ANUAL)}). Los
+        precios son finales, en pesos argentinos. Los pagos se procesan a través de MercadoPago; nosotros no
+        almacenamos datos de tarjetas.
+      </li>
+      <li>
+        Los planes se pagan por adelantado y <strong>no se renuevan automáticamente</strong>: al acercarse el
+        vencimiento te avisamos dentro de la aplicación para que renueves. Si pagás antes de que termine tu
+        período (o tu prueba), el nuevo período se suma al final del actual.
+      </li>
+      <li>
+        Podemos modificar los precios avisándote con al menos 30 días de anticipación. Los cambios no afectan
+        períodos ya pagados.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Arrepentimiento y cancelación</h2>
+    <p>
+      Podés arrepentirte de la contratación dentro de los 10 días corridos desde el pago, sin responsabilidad
+      alguna, escribiéndonos a {EMAIL}. En ese caso te reintegramos el importe abonado por el mismo medio de
+      pago.
+    </p>
+    <p>
+      Como los planes no se renuevan solos, para dejar de usar el Servicio basta con no renovar. También podés
+      pedirnos la baja de tu cuenta en cualquier momento.
+    </p>
+  </section>
+
+  <section>
+    <h2>Vencimiento y baja: qué pasa con tus datos</h2>
+    <p>
+      Si tu plan o tu prueba vencen, conservamos tus datos durante {DIAS_CONSERVACION_TRAS_BAJA} días para que
+      puedas renovar sin perder nada. Durante ese plazo podés pedirnos una copia de tu información. Pasado ese
+      plazo, o si pedís la baja de la cuenta, eliminamos los datos de la clínica de forma definitiva, salvo
+      aquellos que debamos conservar por obligación legal (por ejemplo, comprobantes de pago).
+    </p>
+  </section>
+
+  <section>
+    <h2>Los datos que cargás son de tu clínica</h2>
+    <p>
+      La información que cargás sobre tus clientes y sus mascotas (datos de contacto, historias clínicas,
+      archivos, cobros, etc.) pertenece a tu clínica. Nosotros la tratamos únicamente para prestarte el
+      Servicio, como se explica en la <a href={PRIVACIDAD_URL}>Política de Privacidad</a>.
+    </p>
+    <p>
+      Sos responsable de contar con el consentimiento de tus clientes para registrar sus datos y de que la
+      información cargada sea correcta y lícita.
+    </p>
+  </section>
+
+  <section>
+    <h2>Uso aceptable</h2>
+    <ul>
+      <li>No uses el Servicio para fines ilícitos ni para cargar contenido que infrinja derechos de terceros.</li>
+      <li>No intentes acceder a datos de otras clínicas, vulnerar la seguridad ni sobrecargar el sistema.</li>
+      <li>No revendas ni sublicencies el Servicio sin nuestra autorización.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Alcance del Servicio</h2>
+    <p>
+      {NOMBRE} es una herramienta de gestión. No brinda asesoramiento veterinario, médico, contable ni legal,
+      y no reemplaza el criterio profesional ni las obligaciones de registro que la normativa le imponga a tu
+      clínica.
+    </p>
+    <p>
+      Hacemos lo posible para que el Servicio esté disponible y funcione correctamente, pero puede haber
+      interrupciones por mantenimiento, fallas de proveedores o causas ajenas a nosotros. Cuando podamos,
+      avisaremos los mantenimientos programados.
+    </p>
+  </section>
+
+  <section>
+    <h2>Responsabilidad</h2>
+    <p>
+      En la medida permitida por la ley, no somos responsables por daños indirectos o lucro cesante derivados
+      del uso o la imposibilidad de uso del Servicio, y nuestra responsabilidad total frente a vos se limita al
+      monto que nos hayas pagado en los 12 meses anteriores al hecho que la origine. Nada de lo aquí previsto
+      limita los derechos que te correspondan como consumidor según la Ley 24.240.
+    </p>
+  </section>
+
+  <section>
+    <h2>Propiedad intelectual</h2>
+    <p>
+      El software, el diseño y la marca {NOMBRE} son de nuestra titularidad. Te otorgamos una licencia de uso
+      personal, no exclusiva e intransferible mientras tu plan esté vigente.
+    </p>
+  </section>
+
+  <section>
+    <h2>Cambios en estos Términos</h2>
+    <p>
+      Podemos actualizar estos Términos. Si los cambios son relevantes, te avisaremos por email o dentro de la
+      aplicación con al menos 15 días de anticipación. Si seguís usando el Servicio después de esa fecha, se
+      entiende que aceptás la nueva versión.
+    </p>
+  </section>
+
+  <section>
+    <h2>Ley aplicable y jurisdicción</h2>
+    <p>
+      Estos Términos se rigen por las leyes de la República Argentina. Cualquier controversia se someterá a los
+      tribunales ordinarios de {JURISDICCION}, sin perjuicio del derecho del consumidor a elegir los tribunales
+      de su domicilio.
+    </p>
+  </section>
+</LegalLayout>

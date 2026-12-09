@@ -1,5 +1,8 @@
-// URLs de la app (Hocico) usadas en la landing — cambiar acá si se mueve el dominio.
+// URLs usadas en la landing — cambiar acá si se mueve el dominio.
+// La app (app.hocico.ar) es solo la app: registro, login y uso. Todo lo público vive en la landing.
 export const APP_URL = 'https://app.hocico.ar';
 export const REGISTRO_URL = `${APP_URL}/register`;
-export const TERMINOS_URL = `${APP_URL}/terminos`;
-export const PRIVACIDAD_URL = `${APP_URL}/privacidad`;
+
+// Páginas legales de la landing (hocico.ar/terminos y /privacidad). La app enlaza a estas mismas URLs.
+export const TERMINOS_URL = '/terminos';
+export const PRIVACIDAD_URL = '/privacidad';

@@ -1,0 +1,57 @@
+---
+// Página legal (Términos, Privacidad): mismo header y footer que la landing y texto legible.
+// Cada <section> del slot se numera sola con un contador CSS.
+import Layout from './Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/sections/Footer.astro';
+import Eyebrow from '../components/hocico/Eyebrow.astro';
+import { ULTIMA_ACTUALIZACION } from '../lib/legal';
+import { EMAIL } from '../lib/contenido';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+const { titulo, descripcion } = Astro.props;
+---
+<Layout title={`${titulo} — Hocico`} description={descripcion}>
+  <Navbar />
+  <main class="bg-surface-subtle py-12 md:py-16">
+    <article class="legal mx-auto max-w-3xl px-6">
+      <Eyebrow>Legales</Eyebrow>
+      <h1 class="h1 mt-4 text-ink">{titulo}</h1>
+      <p class="small mt-2 text-ink-muted">Última actualización: {ULTIMA_ACTUALIZACION}</p>
+
+      <div class="hc-card mt-8 gap-0 p-6 md:p-10">
+        <slot />
+        <p class="small mt-10 border-t border-line pt-6 text-ink-muted">
+          Consultas: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </p>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .legal { counter-reset: seccion; }
+  .legal .hc-card > p,
+  .legal section p,
+  .legal section li { color: var(--ink); line-height: 1.7; }
+  .legal .hc-card > p:not(:last-child) { margin-bottom: var(--space-3); }
+  .legal section { margin-top: var(--space-8); }
+  .legal section h2 {
+    font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600;
+    color: var(--ink); margin-bottom: var(--space-3);
+  }
+  .legal section h2::before { counter-increment: seccion; content: counter(seccion) ". "; }
+  .legal section > * + * { margin-top: var(--space-3); }
+  .legal ul { list-style: disc; padding-left: var(--space-6); }
+  .legal li + li { margin-top: var(--space-2); }
+  .legal a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+  .legal a:hover { color: var(--brand-hover); }
+  .legal .aviso {
+    background: var(--surface-subtle); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: var(--space-4); font-size: 14px; line-height: 22px; color: var(--ink-muted);
+  }
+</style>
