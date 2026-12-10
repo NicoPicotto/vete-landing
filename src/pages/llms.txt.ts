@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { NOMBRE, BAJADA, EMAIL, FUNCIONALIDADES, PLAN_INCLUYE, FAQS } from '../lib/contenido';
 import { PRECIO_MENSUAL, PRECIO_ANUAL, PRECIO_ANUAL_POR_MES, DIAS_DE_PRUEBA, pesos } from '../lib/precios';
-import { APP_URL, REGISTRO_URL, TERMINOS_URL, PRIVACIDAD_URL } from '../lib/links';
+import { APP_URL, REGISTRO_URL, TERMINOS_URL, PRIVACIDAD_URL, INSTAGRAM_URL } from '../lib/links';
 
 // /llms.txt (https://llmstxt.org): resumen en texto plano para asistentes de IA (GEO).
 // Se arma con el mismo contenido que la página, así no queda desactualizado.
@@ -35,6 +35,7 @@ ${FAQS.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 - [Términos y condiciones](${new URL(TERMINOS_URL, site).href})
 - [Política de privacidad](${new URL(PRIVACIDAD_URL, site).href})
 - Contacto: ${EMAIL}
+- [Instagram](${INSTAGRAM_URL}): @hocico.oficial
 `;
   return new Response(texto, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

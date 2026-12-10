@@ -9,3 +9,6 @@ export const PRIVACIDAD_URL = '/privacidad';
 
 // Google Tag Manager (tagmanager.google.com). Google Analytics 4 se configura dentro del contenedor, no acá.
 export const GTM_ID = 'GTM-MNLJCRXF';
+
+// Instagram de Hocico: footer, JSON-LD (sameAs) y /llms.txt.
+export const INSTAGRAM_URL = 'https://www.instagram.com/hocico.oficial/';

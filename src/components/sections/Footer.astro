@@ -1,6 +1,7 @@
 ---
-import { PRIVACIDAD_URL, TERMINOS_URL } from '../../lib/links';
+import { INSTAGRAM_URL, PRIVACIDAD_URL, TERMINOS_URL } from '../../lib/links';
 import Logo from '../hocico/Logo.astro';
+import Icon from '../hocico/Icon.astro';
 import { BAJADA, EMAIL } from '../../lib/contenido';
 ---
 <footer class="bg-ink text-white">
@@ -13,6 +14,17 @@ import { BAJADA, EMAIL } from '../../lib/contenido';
         <p class="small mt-4 max-w-xs text-white/75">{BAJADA}.</p>
         <p class="small mt-2 text-white/75">
           <a href={`mailto:${EMAIL}`} class="transition-colors hover:text-white">{EMAIL}</a>
+        </p>
+        <p class="small mt-2 text-white/75">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 transition-colors hover:text-white"
+          >
+            <Icon name="instagram" size="sm" />
+            <span><span class="sr-only">Instagram: </span>@hocico.oficial</span>
+          </a>
         </p>
       </div>
 
