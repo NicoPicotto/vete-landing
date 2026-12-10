@@ -88,6 +88,10 @@ export const FAQS = [
     a: 'Sí. Cargás recordatorios desde la consulta (por ejemplo, la antirrábica en un año) y Hocico te muestra a quién contactar esta semana. Los mensajes los mandás vos, con plantillas listas para copiar.',
   },
   {
+    q: '¿Se puede usar Hocico con inteligencia artificial?',
+    a: `Sí. Podemos conectar Hocico con tu asistente de IA (por ejemplo, Claude) para que le preguntes cosas como "¿quién tiene vacunas pendientes esta semana?" o le pidas que registre una consulta. Lo configuramos a pedido: escribinos a ${EMAIL}.`,
+  },
+  {
     q: '¿Mis datos están seguros?',
     a: 'Cada clínica tiene sus datos aislados a nivel de base de datos, la conexión va cifrada, los estudios adjuntos se guardan en un espacio privado y hay copias de seguridad diarias.',
   },
