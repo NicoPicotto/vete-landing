@@ -15,17 +15,16 @@ import { BAJADA, EMAIL } from '../../lib/contenido';
         <p class="small mt-2 text-white/75">
           <a href={`mailto:${EMAIL}`} class="transition-colors hover:text-white">{EMAIL}</a>
         </p>
-        <p class="small mt-2 text-white/75">
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-2 transition-colors hover:text-white"
-          >
-            <Icon name="instagram" size="sm" />
-            <span><span class="sr-only">Instagram: </span>@hocico.oficial</span>
-          </a>
-        </p>
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener"
+          aria-label="Instagram de Hocico (@hocico.oficial)"
+          title="@hocico.oficial"
+          class="-ml-1 mt-3 inline-flex p-1 text-white/75 transition-colors hover:text-white"
+        >
+          <Icon name="instagram" />
+        </a>
       </div>
 
       <div class="small flex gap-12">
