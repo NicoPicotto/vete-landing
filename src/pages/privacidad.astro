@@ -59,6 +59,7 @@ import { TERMINOS_URL } from '../lib/links';
       <li><strong>Hostinger</strong>: alojamiento de este sitio, de la aplicación web y del correo de contacto.</li>
       <li><strong>MercadoPago</strong>: procesamiento de pagos de la suscripción. Nosotros no vemos ni guardamos datos de tarjetas.</li>
       <li><strong>Google</strong> (Google Analytics, Google Ads y Google Tag Manager): estadísticas de visitas de este sitio y medición de nuestros anuncios, no de la aplicación.</li>
+      <li><strong>Meta</strong> (Meta Platforms, píxel de Meta): medición de nuestros anuncios en Instagram y Facebook desde este sitio, no desde la aplicación.</li>
     </ul>
     <p>
       Algunos de estos proveedores pueden alojar datos fuera de Argentina, en países con niveles de protección
@@ -117,8 +118,8 @@ import { TERMINOS_URL } from '../lib/links';
       ingresar cada vez, y algunas preferencias de uso. La aplicación no usa cookies de publicidad.
     </p>
     <p>
-      Este sitio (hocico.ar) no usa cookies propias. Sí usa cookies de terceros, de Google, que se cargan a
-      través de Google Tag Manager:
+      Este sitio (hocico.ar) no usa cookies propias. Sí usa cookies de terceros, de Google y de Meta, que se
+      cargan a través de Google Tag Manager:
     </p>
     <ul>
       <li>
@@ -130,18 +131,33 @@ import { TERMINOS_URL } from '../lib/links';
         <strong>Google Ads</strong>: para medir los resultados de nuestros anuncios (cuántas visitas llegan desde
         cada uno y qué hacen en el sitio) y para mostrarle anuncios de {NOMBRE} a quien ya visitó este sitio.
       </li>
+      <li>
+        <strong>Píxel de Meta</strong> (Meta Platforms, dueña de Instagram y Facebook): para medir los resultados
+        de nuestros anuncios en Instagram y Facebook (las visitas y los clics en «Empezar prueba gratis») y para
+        mostrarle anuncios de {NOMBRE} a quien ya visitó este sitio. Guarda cookies propias de Meta (por ejemplo
+        <code>_fbp</code>, y <code>_fbc</code> si llegaste desde uno de nuestros anuncios). Meta recibe la página
+        que visitaste, esos clics, datos técnicos de tu navegador y tu dispositivo, y tu dirección IP. No recibe
+        tu email ni nada de lo que escribas en un formulario.
+      </li>
     </ul>
     <p>
-      Con estas cookies no te identificamos por tu nombre ni por tu email, y no le pasamos a Google los datos de
+      Con estas cookies no te identificamos por tu nombre ni por tu email, y no le pasamos a Google ni a Meta los datos de
       tu cuenta ni los que carga tu clínica en la aplicación.
     </p>
     <p>Si no querés que se usen, podés:</p>
     <ul>
-      <li>Bloquear o borrar las cookies desde la configuración de tu navegador.</li>
+      <li>Bloquear las cookies de terceros, o borrarlas, desde la configuración de tu navegador.</li>
       <li>
         Desactivar los anuncios personalizados de Google en
         <a href="https://myadcenter.google.com" target="_blank" rel="noopener noreferrer">myadcenter.google.com</a>.
       </li>
+      <li>
+        Desactivar los anuncios basados en tu actividad en otros sitios desde la configuración de anuncios del
+        <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noopener noreferrer"
+          >Centro de cuentas de Meta</a
+        >.
+      </li>
+      <li>Usar una extensión del navegador que bloquee rastreadores.</li>
       <li>
         Evitar que Google Analytics mida tus visitas con el
         <a href="https://tools.google.com/dlpage/gaoptout?hl=es" target="_blank" rel="noopener noreferrer"
@@ -150,10 +166,9 @@ import { TERMINOS_URL } from '../lib/links';
       </li>
     </ul>
     <p>
-      Google trata esos datos según su
-      <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer"
-        >política de privacidad</a
-      >.
+      Google y Meta tratan esos datos según sus propias políticas de privacidad:
+      <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">la de Google</a>
+      y <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">la de Meta</a>.
     </p>
   </section>
 

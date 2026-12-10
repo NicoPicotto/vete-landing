@@ -79,7 +79,7 @@ Instalado el 9/12/2026.
 - **Google Tag Manager**: contenedor `GTM-MNLJCRXF`. El ID está en `src/lib/links.ts` (`GTM_ID`) y el snippet
   oficial en `src/layouts/Layout.astro` (script en el `<head>` y `<noscript>` al principio del `<body>`), así que
   carga en todas las páginas. **Las etiquetas se gestionan desde tagmanager.google.com, no desde el código**:
-  para sumar Meta Pixel, Google Ads, etc. alcanza con crear la etiqueta en GTM y publicar el contenedor.
+  para sumar una etiqueta alcanza con crearla en GTM y publicar el contenedor (antes, sumarla a la Política de Privacidad).
 - **Google Analytics 4**: propiedad "Hocico", flujo web "Hocico Flow" (`https://hocico.ar`), ID de medición
   `G-LR48VM1DD3`. Se carga a través de GTM con una sola etiqueta "Google Analytics G-LR48VM1DD3" (tipo
   Etiqueta de Google, activador *Initialization - All Pages*). Tiene que haber una sola: si hay dos, cada
@@ -87,6 +87,11 @@ Instalado el 9/12/2026.
   salida y otros), pero **no cuenta los clics a `app.hocico.ar`**: GA4 lo toma como el mismo sitio (subdominio).
 - **Google Ads**: cuenta `752-267-4325`, etiqueta "Google Ads AW-18625390236" en GTM (*Initialization - All
   Pages*). Vinculada con GA4.
+- **Píxel de Meta**: conjunto de datos "Hocico", ID `1172501522160649`, para medir y optimizar anuncios en
+  Instagram/Facebook. **Se carga por GTM, no por el código** (no agregarlo a `Layout.astro`). Configuración:
+  eventos automáticos **desactivados** y **sin** coincidencias avanzadas automáticas (no se manda a Meta ningún
+  dato de formularios ni emails). Eventos: `PageView` en todas las páginas y el clic en los enlaces a
+  `app.hocico.ar/register` (mismo activador que `clic_registro`).
 - **Evento clave `clic_registro`** (clic en cualquier CTA "Empezar prueba gratis"): lo manda GTM con la
   etiqueta "GA4 - clic_registro" (tipo Evento de GA4, `G-LR48VM1DD3`) y el activador "Clic en registro"
   (*Clic - Solo enlaces*, `{{Click URL}}` contiene `app.hocico.ar/register`). En GA4 está marcado como evento
@@ -97,8 +102,9 @@ Instalado el 9/12/2026.
   `public/googlea9807c4028cf2b24.html` (no borrarlo: si desaparece, la propiedad pierde la verificación).
   Sitemap para enviar: `https://hocico.ar/sitemap.xml`.
 - **Privacidad**: la sección "Cookies y almacenamiento en tu navegador" de `src/pages/privacidad.astro` informa
-  las cookies de terceros de Google Analytics y Google Ads y cómo evitarlas. Sin cartel de cookies (decisión de
-  Nicolás: público solo de Argentina). Si se suma el píxel de Meta, hay que actualizarla.
+  las cookies de terceros de Google Analytics, Google Ads y el píxel de Meta, y cómo evitarlas. Sin cartel de
+  cookies (decisión de Nicolás: público solo de Argentina, Ley 25.326 = informar). Si se suma otra etiqueta de
+  terceros en GTM, actualizarla antes de publicarla.
 
 ## Deploy
 
