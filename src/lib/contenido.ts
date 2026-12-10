@@ -72,6 +72,10 @@ export const FAQS = [
     a: 'Un minuto: te registrás, ponés el nombre de tu clínica y listo. Cada sección tiene una guía corta la primera vez que entrás.',
   },
   {
+    q: 'Ya uso otro sistema. ¿Puedo traer mis datos?',
+    a: `Sí. Escribinos a ${EMAIL} contándonos qué sistema usás y qué datos tenés (clientes, mascotas, historias clínicas). Somos desarrolladores: buscamos la forma de pasar tu información a Hocico para que no arranques de cero.`,
+  },
+  {
     q: '¿Puedo usarlo desde varias computadoras?',
     a: 'Sí. Con tu cuenta entrás desde la PC de recepción, la del consultorio o el celular, al mismo tiempo.',
   },
