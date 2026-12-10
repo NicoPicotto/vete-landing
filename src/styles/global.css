@@ -59,3 +59,11 @@
       .h1 { font-size: 30px; line-height: 38px; }
    }
 }
+
+/* Animaciones de entrada (astro-reveal): cortas y sutiles, a tono con la marca.
+   Se usan con data-reveal="up" en los bloques; el hero no se anima para no demorar la carga. */
+:root {
+   --reveal-distance: 1rem;
+   --reveal-duration: 500ms;
+   --reveal-stagger: 80ms;
+}

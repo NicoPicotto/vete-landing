@@ -10,7 +10,7 @@ const nota = `${DIAS_DE_PRUEBA} días gratis, sin tarjeta.`;
 
 <section id="precios" class="scroll-mt-20 bg-surface-subtle py-16 md:py-24">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="mx-auto mb-12 max-w-2xl text-center">
+    <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal="up">
       <Eyebrow>Precios</Eyebrow>
       <h2 class="h1 mt-4 text-ink">Un plan, todo incluido</h2>
       <p class="body-lg mt-4 text-ink-muted">
@@ -28,6 +28,7 @@ const nota = `${DIAS_DE_PRUEBA} días gratis, sin tarjeta.`;
         href={REGISTRO_URL}
         external
         note={nota}
+        data-reveal="up"
       />
       <PricingCard
         name="Anual"
@@ -40,6 +41,8 @@ const nota = `${DIAS_DE_PRUEBA} días gratis, sin tarjeta.`;
         href={REGISTRO_URL}
         external
         note={nota}
+        data-reveal="up"
+        style="--reveal-index:1"
       />
     </div>
 

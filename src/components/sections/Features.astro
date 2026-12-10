@@ -6,7 +6,7 @@ import { FUNCIONALIDADES } from '../../lib/contenido';
 
 <section id="funcionalidades" class="scroll-mt-20 bg-surface-subtle py-16 md:py-24">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="mb-12 max-w-2xl">
+    <div class="mb-12 max-w-2xl" data-reveal="up">
       <Eyebrow>Funcionalidades</Eyebrow>
       <h2 class="h1 mt-4 text-ink">Lo que usás todos los días en la clínica</h2>
       <p class="body-lg mt-4 text-ink-muted">
@@ -14,9 +14,17 @@ import { FUNCIONALIDADES } from '../../lib/contenido';
       </p>
     </div>
 
+    <!-- Cascada por fila: el índice se reinicia cada 4 tarjetas para que ninguna espere de más. -->
     <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-      {FUNCIONALIDADES.map((f) => (
-        <FeatureCard icon={f.icon} title={f.titulo}>{f.texto}</FeatureCard>
+      {FUNCIONALIDADES.map((f, i) => (
+        <FeatureCard
+          icon={f.icon}
+          title={f.titulo}
+          data-reveal="up"
+          style={`--reveal-index:${i % 4}`}
+        >
+          {f.texto}
+        </FeatureCard>
       ))}
     </div>
   </div>
