@@ -8,8 +8,6 @@ type Props = HTMLAttributes<'a'> & {
   size?: 'sm' | 'md' | 'lg';
   href?: string;
   block?: boolean;
-  /** Abre en pestaña nueva (los CTA de registro a la app). */
-  external?: boolean;
   iconLeft?: string;
   iconRight?: string;
 };
@@ -19,7 +17,6 @@ const {
   size = 'md',
   href,
   block = false,
-  external = false,
   iconLeft,
   iconRight,
   class: className,
@@ -36,7 +33,7 @@ const classes = [
 
 const Tag = href ? 'a' : 'button';
 const tagProps = href
-  ? { href, ...(external ? { target: '_blank', rel: 'noopener' } : {}) }
+  ? { href }
   : { type: 'button' };
 ---
 <Tag class={classes} {...tagProps} {...rest}>

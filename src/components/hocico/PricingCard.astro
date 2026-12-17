@@ -14,7 +14,6 @@ interface Props extends HTMLAttributes<'div'> {
   features?: string[];
   featured?: boolean;
   href?: string;
-  external?: boolean;
   cta?: string;
   note?: string;
   class?: string;
@@ -29,7 +28,6 @@ const {
   features = [],
   featured = false,
   href,
-  external = false,
   cta = 'Empezar prueba gratis',
   note,
   class: className,
@@ -51,6 +49,6 @@ const {
       <li><Icon name="check" /><span>{f}</span></li>
     ))}
   </ul>
-  <Button variant={featured ? 'primary' : 'secondary'} block href={href} external={external}>{cta}</Button>
+  <Button variant={featured ? 'primary' : 'secondary'} block href={href}>{cta}</Button>
   {note && <p class="hc-price-note">{note}</p>}
 </div>
